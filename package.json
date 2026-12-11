@@ -1,0 +1,33 @@
+{
+  "name": "apina",
+  "version": "1.0.0",
+  "description": "Framework to build API or MCP server for any UI built for humans only. Rebuilding should be easy because UI may change and break it.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "login": "node src/login.js",
+    "generate": "node src/generator/mcp_generator.js",
+    "test": "node src/test_mcp_call.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apinkivi/apina.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/apinkivi/apina/issues"
+  },
+  "homepage": "https://github.com/apinkivi/apina#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "playwright": "^1.64.0",
+    "zod": "^4.6.7"
+  }
+}

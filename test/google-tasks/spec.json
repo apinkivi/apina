@@ -4,7 +4,7 @@
   "app": {
     "id": "google-tasks",
     "name": "Google Tasks",
-    "url": "https://calendar.google.com/calendar/u/0/r/tasks",
+    "url": "https://tasks.google.com/tasks/",
     "embed_url": "https://tasks.google.com/embed/fullscreen/",
     "platform": "web"
   },
@@ -73,25 +73,28 @@
           "steps": [
             {
               "action": "click",
-              "target": "role=button[name*='Lisää tehtävä' i], role=button[name*='Add a task' i]"
+              "target": "[aria-label*='Add a task' i], [aria-label*='Lisää tehtävä' i], button:has-text('Add a task'), button:has-text('Lisää tehtävä')"
             },
             {
               "action": "fill",
-              "target": "role=textbox[name*='Otsikko' i], role=textbox[name*='Title' i]",
+              "target": "textarea[placeholder*='Nimeke' i], textarea[placeholder*='Title' i], textarea",
               "value": "{{parameters.title}}"
             },
             {
               "action": "click",
-              "target": "role=button[name*='Toista' i], role=button[name*='Repeat' i]"
+              "target": "[aria-label*='Toista' i], [aria-label*='Repeat' i]"
             },
             {
               "action": "custom",
-              "target": "recurrence_dialog",
-              "value": "{{parameters.recurrence.frequency}}"
+              "target": "recurrence_dialog"
             },
             {
-              "action": "click",
-              "target": "role=button[name*='Valmis' i], role=button[name*='Done' i], role=button[name*='Tallenna' i]"
+              "action": "press",
+              "key": "Enter"
+            },
+            {
+              "action": "wait",
+              "duration": 2000
             }
           ],
           "assessment": {
